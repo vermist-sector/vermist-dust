@@ -72,7 +72,7 @@
         acts: [ "Destruction" ]
   - type: Vapor
     active: true
-    transferAmountPercentage: 0.5
+    transferAmountPercentage: 50
   - type: Appearance
   - type: VaporVisuals
   - type: EmbeddableProjectile

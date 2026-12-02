@@ -1,4 +1,23 @@
 ﻿Entries:
+- author: FlapWrap
+  changes:
+  - message: Mimes, you're blue now, that's my change.
+    type: Tweak
+  - message: Advances in metamorphic technology has allowed mime masks to better fit
+      more species.
+    type: Tweak
+  - message: Mimebot has a new coat of paint.
+    type: Add
+  id: 2546
+  time: '2026-01-12T02:34:26.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/3920
+- author: ATDoop
+  changes:
+  - message: Anomalocarids can now get drunk and throw up just like anyone else.
+    type: Fix
+  id: 2547
+  time: '2026-01-12T23:52:05.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/3982
 - author: mousesweater
   changes:
   - message: floating flora now only yield 2 flowers instead of 4 on harvest
@@ -4035,17 +4054,3 @@
   id: 3045
   time: '2026-12-02T12:42:31.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4789
-- author: crocodilecarousel
-  changes:
-  - message: Bubbles aren't bluespace technology anymore
-    type: Fix
-  id: 3046
-  time: '2026-12-02T17:00:58.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4792
-- author: snaviian
-  changes:
-  - message: Additional Geode adjustments.
-    type: Tweak
-  id: 3047
-  time: '2026-12-02T16:56:18.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/4793
