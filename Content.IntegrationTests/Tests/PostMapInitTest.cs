@@ -87,6 +87,7 @@ namespace Content.IntegrationTests.Tests
             "/Maps/_Impstation/reach.yml", // Contains handheld crew monitor
             "/Maps/_Impstation/xeno.yml", // Contains PTK-800 "Matter Dematerializer"
             "/Maps/_Impstation/eclipse.yml", // Contains PTK-800 "Matter Dematerializer", LSE-400c "Svalinn machine gun"
+            "/Maps/_Impstation/dash.yml", // Contains handheld crew monitor and portable cutter machine
             "/Maps/_Impstation/monarch.yml", // Contains ship cannons
             "/Maps/_VDS/progenitor.yml", // Contains EXP-2100g "Duster" machine board, "EXP-320g "Friendship" machine board, "PTK-800 "Matter Dematerializer" machine board, LSE-1200c "Perforator" machine board, and an anomalite spawn point for good measure. No suffix can contain me. None.
             "/Maps/_VDS/facsimile.yml", // Contains luxury mining hardsuit
@@ -162,6 +163,7 @@ namespace Content.IntegrationTests.Tests
             "Whisper",
             "LoopImp",
             "OmegaImp",
+            "Geode",
 
             // VDS PROTOTYPES:
             "CentCommVDS",
