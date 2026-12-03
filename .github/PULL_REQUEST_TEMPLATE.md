@@ -1,3 +1,6 @@
+<!-- NOTE: if you think Imp would enjoy your PR, PR to them instead! we try to always keep up to date with them! but feel free to use us as a testing ground :-) -->
+<!-- stay tuned for a vermist unique PR template -->
+
 ## About the PR
 <!-- What did you change? -->
 
