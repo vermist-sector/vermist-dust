@@ -1,40 +1,4 @@
 ﻿Entries:
-- author: mousesweater
-  changes:
-  - message: floating flora now only yield 2 flowers instead of 4 on harvest
-    type: Tweak
-  - message: we have developed the technology to juice floating flora. you can now
-      steal funny lifting drinks
-    type: Add
-  id: 2548
-  time: '2026-01-13T04:44:18.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3957
-- author: deltanedas, mqole
-  changes:
-  - message: The PKA's shots are now pressure sensitive. They won't do as much damage
-      indoors!
-    type: Tweak
-  - message: The PKA is a bit smaller again.
-    type: Tweak
-  id: 2549
-  time: '2026-01-13T19:46:41.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/2982
-- author: lobsterpaw
-  changes:
-  - message: The Spider Clan now supplies agents with smoke bombs.
-    type: Add
-  - message: The Spider Clan has acquired a patent for advanced tool storage technology.
-    type: Tweak
-  id: 2550
-  time: '2026-01-13T20:20:05.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3931
-- author: sev7ves
-  changes:
-  - message: i'm is replaced by thui-wa in grayspeak again
-    type: Fix
-  id: 2551
-  time: '2026-01-13T20:23:15.0000000+00:00'
-  url: https://github.com/impstation/imp-station-14/pull/3941
 - author: Squamatic
   changes:
   - message: Random toy spawners can spawn more plushies now. Yay!
@@ -4049,3 +4013,34 @@
   id: 3047
   time: '2026-12-02T16:56:18.0000000+00:00'
   url: https://github.com/impstation/imp-station-14/pull/4793
+- author: sev7ves
+  changes:
+  - message: Added a trait which makes a character incapable of vomiting.
+    type: Add
+  id: 3048
+  time: '2026-12-03T06:12:34.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4716
+- author: TwistedMystic
+  changes:
+  - message: The Service Lathe has been successfully filled with paint (refills).
+    type: Add
+  id: 3049
+  time: '2026-12-03T10:52:02.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4796
+- author: Toasterblast
+  changes:
+  - message: HALLOWEEN IS OVER. HALLOWEEN IS OVER. FUCK
+    type: Fix
+  id: 3050
+  time: '2026-12-03T10:51:11.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4795
+- author: DinnerCalzone
+  changes:
+  - message: Fixed the HD's portable cutter machine hiding under tables.
+    type: Fix
+  - message: The portable cutter machine can now be hit by wideswings and bullets
+      (if aimed at directly).
+    type: Tweak
+  id: 3051
+  time: '2026-12-03T13:53:22.0000000+00:00'
+  url: https://github.com/impstation/imp-station-14/pull/4798
