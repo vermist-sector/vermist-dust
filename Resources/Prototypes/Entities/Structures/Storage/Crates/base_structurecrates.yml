@@ -97,6 +97,8 @@
   - type: ParcelWrapOverride # imp
     parcelPrototype: WrappedParcelCrate
     wrapDelay: 2.0
+    wrapTypes: # imp addition
+      WrappedGift: WrappedGiftCrate
   - type: AcousticData # VDS
     absorption: 0.05
     transmission: 0.985

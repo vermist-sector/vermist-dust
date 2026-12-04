@@ -19,7 +19,7 @@ Website: TODO
 
 ##### Impstation
 [Website](https://impstation.gay/)
-
+[Docs Site](https://docs.impstation.gay/)
 </div>
 
 <div class="links" align="center">
@@ -33,6 +33,9 @@ Website: TODO
 ## Documentation/Wiki
 
 SS14's [docs site](https://docs.spacestation14.com/) has documentation on SS14's content, engine, game design, and more.
+Additionally, see these resources for license and attribution information:
+- [Robust Generic Attribution](https://docs.spacestation14.com/en/specifications/robust-generic-attribution.html)
+- [Robust Station Image](https://docs.spacestation14.com/en/specifications/robust-station-image.html)
 
 ## Contributing
 
@@ -43,7 +46,7 @@ We're happy to accept contributions from anyone! There's a lot to be done, code,
 #### Build Dependencies
 
 > - Git
-> - .NET SDK 9.*
+> - .NET SDK 10.*
 > - Python 3.7 or higher
 
 #### Steps
@@ -96,9 +99,11 @@ Content under these subdirectories either originate from their respective fork, 
 | `_EstacaoPirata` | Estacao Pirata      | https://github.com/Day-OS/estacao-pirata-14/                          | AGPL 3.0 |
 | `_Floof`         | Floof Station       | https://github.com/Floof-Station/Floof-Station                        | AGPL 3.0 |
 | `_Funkystation`  | Funky Station       | https://github.com/funky-station/funky-station          | AGPL 3.0 |
-| `_Goobstation`   | Goob Station        | https://github.com/Goob-Station/Goob-Station/                         | AGPL 3.0 |
-| `_NF`            | Frontier Station    | https://github.com/new-frontiers-14/frontier-station-14               | AGPL 3.0 |
-| `_Harmony`       | Harmony             | https://github.com/ss14-harmony/ss14-harmony                          | AGPL 3.0 |
-| `_Mono`          | Monolith            | https://github.com/Monolith-Station/Monolith                          | AGPL 3.0 |
+| `_Moff`          | Moff Station | https://github.com/moff-station/moff-station-14/| MIT |
+| `_Goobstation`   | Goob Station        | https://github.com/Goob-Station/Goob-Station/           | AGPL 3.0 |
+| `_NF`            | Frontier Station    | https://github.com/new-frontiers-14/frontier-station-14 | AGPL 3.0 |
+| `_Harmony`       | Harmony             | https://github.com/ss14-harmony/ss14-harmony            | AGPL 3.0 |
+| `_Mono`          | Monolith            | https://github.com/Monolith-Station/Monolith            | AGPL 3.0 |
+| `_Starfall`      | Starfall Drift      | https://github.com/Starfall-Drift/Starfall-Drift        | MIT      |
 | `_Offbrand`      | Offbrand            | https://github.com/space-wizards/space-station-14/tree/offmed-staging | MIT      |
-| `_White`         | White Dream         | https://github.com/WWhiteDreamProject/wwdpublic/                      | AGPL 3.0 |
+| `_White`         | White Dream         | https://github.com/WWhiteDreamProject/wwdpublic/        | AGPL 3.0 |
