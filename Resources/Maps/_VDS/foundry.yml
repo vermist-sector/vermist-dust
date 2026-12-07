@@ -4,8 +4,8 @@ meta:
   engineVersion: 270.1.8
   forkId: ""
   forkVersion: ""
-  time: 12/07/2026 00:41:21
-  entityCount: 20549
+  time: 12/07/2026 03:50:25
+  entityCount: 20551
 maps:
 - 1
 grids:
@@ -38750,6 +38750,16 @@ entities:
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 14.5,24.5
+      parent: 2
+  - uid: 20550
+    components:
+    - type: Transform
+      pos: 15.5,25.5
+      parent: 2
+  - uid: 20551
+    components:
+    - type: Transform
+      pos: 15.5,24.5
       parent: 2
 - proto: Chair
   entities:
