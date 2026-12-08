@@ -1,7 +1,7 @@
 lobby-state-background-gravitational-pull-title = Gravitational Pull
 lobby-state-background-gravitational-pull-artist = (blackmage) mathie
 
-lobby-state-background-my-shuttle-title = PICTURE OF ME IN MY SHUTTLE I EVEN SAID "CHEESE" STOP BUT I SAID IT VERY QUIETLY AND I THINK OBA TOOK THE PHOTOGRAPH TOO LATE SO YOU
+lobby-state-background-my-shuttle-title = PICTURE OF ME IN MY SHUTTLE I EVEN SAID "CHEESE" STOP BUT I SAID IT VERY QUIETLY
 lobby-state-background-my-shuttle-artist = rainyatrium
 
 lobby-state-background-forum-title = shuttle late?
