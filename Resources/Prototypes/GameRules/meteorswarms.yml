@@ -117,11 +117,11 @@
     meteors:
       MeteorSpaceDust: 1
     waves:
-      min: 2
-      max: 8 # VDS - up from 3. dusty out here.
+      min: 1
+      max: 2
     meteorsPerWave:
       min: 1 # VDS - down from 3
-      max: 8 # VDS - up from 5
+      max: 5
 
 - type: entity
   parent: GameRuleMeteorSwarm
@@ -136,11 +136,11 @@
     meteors:
       MeteorSpaceDust: 1
     waves:
-      min: 3 # VDS - up from 2
-      max: 12 # VDS - up from 3. logic is that our walls tend to be tougher (shuttle walls) so it's fine.
+      min: 2
+      max: 4 # VDS - down from 5
     meteorsPerWave:
-      min: 8
-      max: 12
+      min: 4 # VDS - down from 8
+      max: 8 # VDS - down from 12
 
 - type: entity
   parent: GameRuleMeteorSwarm
@@ -152,14 +152,14 @@
   - type: MeteorSwarm
     startAnnouncement: true # imp
     meteors:
-      MeteorSmall: 7
-      MeteorMedium: 3
+      MeteorSmall: 4 # VDS - down from 7
+      MeteorMedium: 1 # VDS - down from 3
     waves: # VDS
-      min: 3
-      max: 8
+      min: 1 # VDS - down from 3
+      max: 3 # VDS - down from 8
     meteorsPerWave:
       min: 2
-      max: 8
+      max: 4 # VDS - down from 8
     waveCooldown:
       min: 10
       max: 90
@@ -177,8 +177,8 @@
       MeteorMedium: 6
       MeteorLarge: 1
     waves: # VDS
-      min: 6
-      max: 16
+      min: 2
+      max: 5
     meteorsPerWave:
       min: 1
       max: 4
@@ -200,10 +200,10 @@
       MeteorLarge: 4
     waves: # VDS
       min: 3
-      max: 18
+      max: 8
     meteorsPerWave:
       min: 2
-      max: 7
+      max: 5
     waveCooldown:
       min: 1
       max: 240
