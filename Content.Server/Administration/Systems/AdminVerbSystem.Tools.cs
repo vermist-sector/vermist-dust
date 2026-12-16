@@ -39,7 +39,8 @@ using Robust.Shared.Utility;
 using Content.Server._Impstation.StrangeMoods.Eui; // imp
 using Content.Shared._Impstation.StrangeMoods; // imp
 using Content.Server.Revenant.Components; // imp
-using Content.Server.Revenant.EntitySystems; // imp
+using Content.Server.Revenant.EntitySystems;
+using Content.Shared._VDS.Mote; // imp
 using Content.Shared.Item; // imp
 using Robust.Shared.Random; // imp
 
@@ -60,6 +61,7 @@ public sealed partial class AdminVerbSystem
     [Dependency] private readonly MetaDataSystem _metaSystem = default!;
     [Dependency] private readonly GunSystem _gun = default!;
     [Dependency] private readonly RevenantAnimatedSystem _revenantAnimate = default!; // imp
+    [Dependency] private readonly MoteSystem _moteSystem = default!;//vds
 
     private void AddTricksVerbs(GetVerbsEvent<Verb> args)
     {
@@ -822,6 +824,42 @@ public sealed partial class AdminVerbSystem
             args.Verbs.Add(giveMoods);
         }
         // End Impstation Additions
+        //VDS edits start
+        if (!HasComp<MoteComponent>(args.Target))
+        {
+            Verb invokeMote = new()
+            {
+                Text = Loc.GetString("admin-verbs-invoke-mote"),
+                Category = VerbCategory.Tricks,
+                Icon = new SpriteSpecifier.Texture(new("/Textures/Interface/VerbIcons/plus.svg.192dpi.png")),
+                Act = () =>
+                {
+                    _moteSystem.EnableMote(args.Target);
+                },
+                Impact = LogImpact.Extreme,
+                Message = Loc.GetString("admin-verbs-invoke-mote-description"),
+                Priority = (int)TricksVerbPriorities.InvokeMote,
+            };
+            args.Verbs.Add(invokeMote);
+        }
+        else
+        {
+            Verb banishMote = new()
+            {
+                Text = Loc.GetString("admin-verbs-banish-mote"),
+                Category = VerbCategory.Tricks,
+                Icon = new SpriteSpecifier.Texture(new("/Textures/Interface/VerbIcons/plus.svg.192dpi.png")),
+                Act = () =>
+                {
+                    _moteSystem.DisableMote(args.Target);
+                },
+                Impact = LogImpact.Extreme,
+                Message = Loc.GetString("admin-verbs-banish-mote-description"),
+                Priority = (int)TricksVerbPriorities.BanishMote,
+            };
+            args.Verbs.Add(banishMote);
+        }
+        //VDS edits end
     }
 
     private void RefillEquippedTanks(EntityUid target, Gas gasType)
@@ -973,5 +1011,9 @@ public sealed partial class AdminVerbSystem
         AddRandomMood = -32,
         AddCustomMood = -33,
         // imp end
+        // vds adds
+        InvokeMote = -34,
+        BanishMote = -35,
+        // vds end
     }
 }
