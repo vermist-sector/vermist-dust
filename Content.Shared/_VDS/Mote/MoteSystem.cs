@@ -1,21 +1,27 @@
+using Content.Shared._VDS.Abilities.Mote.Components;
+using Content.Shared.Actions;
+
 namespace Content.Shared._VDS.Mote;
 
-public abstract class MoteSystem : EntitySystem
+public sealed class MoteSystem : EntitySystem
 {
+    [Dependency] private readonly SharedActionsSystem _actions = default!;
     public override void Initialize()
     {
-        SubscribeLocalEvent<ComponentStartup>(OnComponentStartup);
-        SubscribeLocalEvent<ComponentShutdown>(OnComponentShutdown);
+        SubscribeLocalEvent<MoteComponent, ComponentStartup>(OnComponentStartup);
+        SubscribeLocalEvent<MoteComponent, ComponentShutdown>(OnComponentShutdown);
     }
 
-    private void OnComponentShutdown(ref ComponentShutdown args)
+    private void OnComponentShutdown(Entity<MoteComponent> ent, ref ComponentShutdown args)
     {
-        throw new NotImplementedException();
+        RemComp<InvulnActionComponent>(ent.Owner);
+        RemComp<SpaceImmunityToggleActionComponent>(ent.Owner);
     }
 
-    private void OnComponentStartup(ref ComponentStartup args)
+    private void OnComponentStartup(Entity<MoteComponent> ent, ref ComponentStartup args)
     {
-        throw new NotImplementedException();
+        EnsureComp<InvulnActionComponent>(ent.Owner);
+        EnsureComp<SpaceImmunityToggleActionComponent>(ent.Owner);
     }
 
     public void EnableMote(EntityUid target, MoteComponent? mote = null)
