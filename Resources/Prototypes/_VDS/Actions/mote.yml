@@ -1,0 +1,8 @@
+- type: entity
+  parent: BaseMentalAction
+  id: InvulnAction
+  name: Become Invulnerable
+  description: Turn on godmode.
+  components:
+  - type: InstantAction
+    event: !type:InvulnActionEvent {}
