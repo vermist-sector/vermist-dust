@@ -27,4 +27,10 @@ public sealed partial class TemperatureSpeedComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField, AutoPausedField]
     public TimeSpan? NextSlowdownUpdate;
+
+    /// <summary>
+    /// VDS - immune to temperature damage
+    /// </summary>
+    [DataField]
+    public bool Immune = false;
 }

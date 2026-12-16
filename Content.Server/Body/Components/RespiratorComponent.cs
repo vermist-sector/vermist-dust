@@ -102,6 +102,11 @@ namespace Content.Server.Body.Components
 
         [ViewVariables]
         public RespiratorStatus Status = RespiratorStatus.Inhaling;
+        /// <summary>
+        /// VDS addition - if the entity is immune to suffocating
+        /// </summary>
+        [ViewVariables]
+        public bool SuffocationImmune = false;
     }
 }
 
