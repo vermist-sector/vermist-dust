@@ -118,7 +118,7 @@
       MeteorSpaceDust: 1
     waves:
       min: 1
-      max: 2
+      max: 2 # VDS - down from 3
     meteorsPerWave:
       min: 1 # VDS - down from 3
       max: 5
