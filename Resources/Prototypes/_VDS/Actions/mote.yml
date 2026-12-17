@@ -1,0 +1,35 @@
+- type: entity
+  parent: BaseMentalAction
+  id: InvulnAction
+  name: Become Invulnerable
+  description: Toggle godmode.
+  components:
+  - type: InstantAction
+    event: !type:InvulnActionEvent {}
+
+- type: entity
+  parent: BaseMentalAction
+  id: SpaceImmunityToggleAction
+  name: Toggle Spaceproof
+  description: Toggle spaceproof
+  components:
+  - type: InstantAction
+    event: !type:SpaceImmunityToggleActionEvent {}
+
+- type: entity
+  parent: BaseMentalAction
+  id: AghostTransformationAction
+  name: Become AGhost
+  description: Toggle Aghost
+  components:
+  - type: InstantAction
+    event: !type:AghostTransformationActionEvent
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionRevertAghostPolymorph
+  name: Revert
+  description: Revert back into your original form.
+  components:
+  - type: InstantAction
+    event: !type:RevertPolymorphActionEvent
