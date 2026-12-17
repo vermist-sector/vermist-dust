@@ -15,3 +15,32 @@
   components:
   - type: InstantAction
     event: !type:SpaceImmunityToggleActionEvent {}
+
+- type: entity
+  parent: BaseMentalAction
+  id: AghostTransformationAction
+  name: Become AGhost
+  description: Toggle Aghost
+  components:
+  - type: InstantAction
+    event: !type:AghostTransformationActionEvent
+
+- type: polymorph
+  id: AdminObserver
+  configuration:
+    entity: AdminObserver
+    polymorphPopup: null
+    exitPolymorphPopup: null
+    transferName: true
+    inventory: None
+    forced: true
+    allowRepeatedMorphs: false
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionRevertAghostPolymorph
+  name: Revert
+  description: Revert back into your original form.
+  components:
+  - type: InstantAction
+    event: !type:RevertPolymorphActionEvent
