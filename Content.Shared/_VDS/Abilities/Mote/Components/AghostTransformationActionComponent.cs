@@ -13,13 +13,7 @@ public sealed partial class AghostTransformationActionComponent : Component
     public EntityUid? Action;
 
     [DataField]
-    public EntityUid? RevertAction;
-
-    [DataField]
     public string? ActionId = "AghostTransformationAction";
-
-    [DataField]
-    public string? RevertActionId = "ActionRevertAghostPolymorph";
 
     [DataField]
     public ProtoId<PolymorphPrototype> AghostProtoid = "AdminObserver";

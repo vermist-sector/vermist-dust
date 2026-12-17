@@ -25,17 +25,6 @@
   - type: InstantAction
     event: !type:AghostTransformationActionEvent
 
-- type: polymorph
-  id: AdminObserver
-  configuration:
-    entity: AdminObserver
-    polymorphPopup: null
-    exitPolymorphPopup: null
-    transferName: true
-    inventory: None
-    forced: true
-    allowRepeatedMorphs: false
-
 - type: entity
   parent: BaseMentalAction
   id: ActionRevertAghostPolymorph
