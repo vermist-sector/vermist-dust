@@ -2,8 +2,7 @@ using Content.Server.Polymorph.Systems;
 using Content.Shared._VDS.Abilities.Mote;
 using Content.Shared._VDS.Abilities.Mote.Components;
 using Content.Shared.Actions;
-using Content.Shared.Polymorph;
-using Robust.Shared.Prototypes;
+
 
 namespace Content.Server._VDS.Abilities.Mote;
 
@@ -22,7 +21,7 @@ public sealed class AghostTransformationActionSystem : SharedAghostTransformatio
     {
         var target =_polymorph.PolymorphEntity(ent.Owner, ent.Comp.AghostProtoid);
 
-        if (target != null)
-            _actionsSystem.AddAction(target.Value, ref ent.Comp.RevertAction, ent.Comp.RevertActionId);
+        if (target.HasValue)
+            AddComp<AghostTransformationRevertActionComponent>(target.GetValueOrDefault());
     }
 }
