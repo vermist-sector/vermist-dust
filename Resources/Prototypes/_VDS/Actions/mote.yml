@@ -50,20 +50,6 @@
 
 - type: entity
   parent: BaseAction
-  id: MoteToggleLightsAction
-  name: Toggle Surrounding Lights
-  description: Toggle surrounding lights
-  components:
-  - type: Action
-    useDelay: 2.5
-    itemIconStyle: NoItem
-    checkConsciousness: false
-  - type: InstantAction
-    event: !type:MoteToggleLightsActionEvent
-      range: 15
-
-- type: entity
-  parent: BaseAction
   id: MoteTempDisableLightsAction
   name: Disable Surrounding Lights
   description: Disable Surrounding Lights for 5 seconds
@@ -75,3 +61,14 @@
   - type: InstantAction
     event: !type:MoteTempDisableLightsEvent
       range: 15
+
+- type: entity
+  parent: BaseMentalAction
+  id: AddPowerGridCheckAction
+  name: Start a power grid check
+  description: Start a power grid check, turning off apcs around the station.
+  components:
+  - type: InstantAction
+    event: !type:AddGameRuleActionEvent
+      gameRule: PowerGridCheck
+      start: true
