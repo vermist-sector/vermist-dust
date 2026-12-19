@@ -20,10 +20,10 @@ public sealed class MoteTempDisableLightsActionSystem : EntitySystem
         SubscribeLocalEvent<MoteTempDisableLightsActionComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<MoteTempDisableLightsActionComponent, ComponentShutdown>(OnShutdown);
 
-        SubscribeLocalEvent<MoteTempDisableLightsActionComponent, MoteTempDisableLightsEvent>(OnDisableLights);
+        SubscribeLocalEvent<MoteTempDisableLightsActionComponent, Events.MoteTempDisableLightsEvent>(OnDisableLights);
     }
 
-    private void OnDisableLights(Entity<MoteTempDisableLightsActionComponent> ent, ref MoteTempDisableLightsEvent args)
+    private void OnDisableLights(Entity<MoteTempDisableLightsActionComponent> ent, ref Events.MoteTempDisableLightsEvent args)
     {
         if (args.Handled)
             return;
