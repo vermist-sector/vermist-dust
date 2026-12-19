@@ -1,0 +1,6 @@
+- type: entity
+  parent: StatusEffectBase
+  id: StatusEffectLightsOff
+  name: Lights Off
+  components:
+  - type: PoweredLightOffStatusEffect

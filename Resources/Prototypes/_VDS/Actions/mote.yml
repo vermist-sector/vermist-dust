@@ -47,3 +47,31 @@
   - type: InstantAction
     event: !type:MoteToggleLightsActionEvent
       range: 15
+
+- type: entity
+  parent: BaseAction
+  id: MoteToggleLightsAction
+  name: Toggle Surrounding Lights
+  description: Toggle surrounding lights
+  components:
+  - type: Action
+    useDelay: 2.5
+    itemIconStyle: NoItem
+    checkConsciousness: false
+  - type: InstantAction
+    event: !type:MoteToggleLightsActionEvent
+      range: 15
+
+- type: entity
+  parent: BaseAction
+  id: MoteTempDisableLightsAction
+  name: Disable Surrounding Lights
+  description: Disable Surrounding Lights for 5 seconds
+  components:
+  - type: Action
+    useDelay: 5
+    itemIconStyle: NoItem
+    checkConsciousness: false
+  - type: InstantAction
+    event: !type:MoteTempDisableLightsEvent
+      range: 15
