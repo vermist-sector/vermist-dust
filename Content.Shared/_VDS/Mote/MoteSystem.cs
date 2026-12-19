@@ -17,6 +17,7 @@ public sealed class MoteSystem : EntitySystem
         RemComp<InvulnActionComponent>(ent.Owner);
         RemComp<SpaceImmunityToggleActionComponent>(ent.Owner);
         RemComp<AghostTransformationActionComponent>(ent.Owner);
+        RemComp<MoteToggleLightsActionComponent>(ent.Owner);
     }
 
     private void OnComponentStartup(Entity<MoteComponent> ent, ref ComponentStartup args)
@@ -24,6 +25,7 @@ public sealed class MoteSystem : EntitySystem
         EnsureComp<InvulnActionComponent>(ent.Owner);
         EnsureComp<SpaceImmunityToggleActionComponent>(ent.Owner);
         EnsureComp<AghostTransformationActionComponent>(ent.Owner);
+        EnsureComp<MoteToggleLightsActionComponent>(ent.Owner);
     }
 
     public void EnableMote(EntityUid target, MoteComponent? mote = null)
