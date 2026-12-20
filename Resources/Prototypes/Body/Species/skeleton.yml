@@ -138,6 +138,8 @@
         type: HumanoidMarkingModifierBoundUserInterface
       enum.StrippingUiKey.Key:
         type: StrippableBoundUserInterface
+      enum.PlayAmbianceUIKey.Key: #VDS mote
+        type: PlayAmbientNoiseBoundUserInterface
   - type: InteractionPopup
     successChance: 1
     interactSuccessString: hugging-success-generic

@@ -1,0 +1,18 @@
+
+- type: moteAudio
+  id: tenseCountdown
+  name: "Tense - Countdown"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/countdown.ogg
+
+- type: moteAudio
+  id: tensecreak1
+  name: "Tense - creak1"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/creak1.ogg
+
+- type: moteAudio
+  id: pleebnartest
+  name: "pleeb"
+  path:
+    path: /Audio/_Impstation/Animals/pleebnar_weird.ogg

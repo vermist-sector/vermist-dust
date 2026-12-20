@@ -1,0 +1,17 @@
+<ui:FancyWindow xmlns="https://spacestation14.io" xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"
+                SetSize="420 500" MinSize="420 200" Title="{Loc 'ambiance-soundboard-menu-title'}"> <!-- Frontier: SetSize width 400<420, Add MinSize -->
+    <BoxContainer Margin="4 0" Orientation="Vertical">
+        <ItemList Name="AudioList" SelectMode="Button" Margin="3 3 3 3"
+                  HorizontalExpand="True" VerticalExpand="True" SizeFlagsStretchRatio="8"/>
+        <BoxContainer Orientation="Horizontal" HorizontalExpand="True"
+                      VerticalExpand="False" SizeFlagsStretchRatio="1">
+            <Label Name="AudioSelected" Text="{Loc 'ambiance-soundboard-selected-audio'}" />
+            <Label Name="AudioName" Text="---" />
+            <Button Name="PlayButton" Text="{Loc 'jukebox-menu-buttonplay'}" />
+        </BoxContainer>
+        <BoxContainer Orientation="Horizontal" HorizontalExpand="True"
+                      VerticalExpand="False" SizeFlagsStretchRatio="1">
+            <Label Name="Warning" Text="{Loc 'ambiance-soundboard-warning'}" />
+        </BoxContainer>
+    </BoxContainer>
+</ui:FancyWindow>

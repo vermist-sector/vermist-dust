@@ -20,6 +20,7 @@ public sealed class MoteSystem : EntitySystem
         RemComp<MoteToggleLightsActionComponent>(ent.Owner);
         RemComp<MoteTempDisableLightsActionComponent>(ent.Owner);
         RemComp<PowerGridCheckRuleActionComponent>(ent.Owner);
+        RemComp<PlayAmbientNoiseActionComponent>(ent.Owner);
     }
 
     private void OnComponentStartup(Entity<MoteComponent> ent, ref ComponentStartup args)
@@ -30,6 +31,7 @@ public sealed class MoteSystem : EntitySystem
         EnsureComp<MoteToggleLightsActionComponent>(ent.Owner);
         EnsureComp<MoteTempDisableLightsActionComponent>(ent.Owner);
         EnsureComp<PowerGridCheckRuleActionComponent>(ent.Owner);
+        EnsureComp<PlayAmbientNoiseActionComponent>(ent.Owner);
     }
 
     public void EnableMote(EntityUid target, MoteComponent? mote = null)
