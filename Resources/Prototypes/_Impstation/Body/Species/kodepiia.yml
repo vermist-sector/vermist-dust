@@ -141,6 +141,8 @@
         type: StrippableBoundUserInterface
       enum.StoreUiKey.Key:
         type: StoreBoundUserInterface
+      enum.PlayAmbianceUIKey.Key: #VDS mote
+        type: PlayAmbientNoiseBoundUserInterface
   - type: InstrumentVisuals
   - type: GenericVisualizer
     visuals:

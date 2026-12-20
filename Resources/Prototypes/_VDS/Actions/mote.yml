@@ -72,3 +72,12 @@
     event: !type:AddGameRuleActionEvent
       gameRule: PowerGridCheck
       start: true
+
+- type: entity
+  parent: BaseMentalAction
+  id: PlayAmbianceAction
+  name: Ambiance Soundboard
+  description: Open An Ambiance Soundboard.
+  components:
+  - type: InstantAction
+    event: !type:PlayAmbientNoiseUiActionEvent {}
