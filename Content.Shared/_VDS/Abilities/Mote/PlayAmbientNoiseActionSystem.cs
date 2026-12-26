@@ -7,6 +7,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
+using Robust.Shared.Timing;
 
 namespace Content.Shared._VDS.Abilities.Mote;
 
@@ -16,6 +17,7 @@ public sealed partial class PlayAmbientNoiseActionSystem : EntitySystem
     [Dependency] private readonly SharedUserInterfaceSystem _ui = default!;
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
     public override void Initialize()
     {
         SubscribeLocalEvent<PlayAmbientNoiseActionComponent, ComponentStartup>(OnStartup);
@@ -27,7 +29,7 @@ public sealed partial class PlayAmbientNoiseActionSystem : EntitySystem
 
     private void OnPlayAudio(Entity<PlayAmbientNoiseActionComponent> ent, ref MotePlayAudioMessage args)
     {
-        if(args.AudioId is {} id && !_proto.HasIndex(id))
+        if(args.AudioId is {} id && !_proto.HasIndex(id) && !_timing.IsFirstTimePredicted)
             return;
         var audioProto = _proto.Index(id);
         _audio.PlayGlobal(audioProto.Path,Filter.Broadcast(),true);
