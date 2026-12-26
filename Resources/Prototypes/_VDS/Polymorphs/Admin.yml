@@ -1,0 +1,10 @@
+- type: polymorph
+  id: AdminObserver
+  configuration:
+    entity: AdminObserver
+    polymorphPopup: null
+    exitPolymorphPopup: null
+    transferName: true
+    inventory: None
+    forced: true
+    allowRepeatedMorphs: false

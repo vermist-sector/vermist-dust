@@ -91,4 +91,10 @@ public sealed partial class TemperatureDamageComponent : Component
     /// </summary>
     [DataField]
     public TimeSpan UpdateInterval = TimeSpan.FromSeconds(1.0);
+
+    /// <summary>
+    /// VDS - immune to temperature damage
+    /// </summary>
+    [DataField]
+    public bool Immune = false;
 }

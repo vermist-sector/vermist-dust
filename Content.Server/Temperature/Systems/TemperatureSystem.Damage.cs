@@ -71,7 +71,7 @@ public sealed partial class TemperatureSystem
     {
         foreach (var entity in ShouldUpdateDamage)
         {
-            if (Deleted(entity) || Paused(entity))
+            if (Deleted(entity) || Paused(entity)||entity.Comp.TakingDamage) //vds temp damage immunity
                 continue;
 
             var deltaTime = _gameTiming.CurTime - entity.Comp.LastUpdate;

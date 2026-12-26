@@ -1,0 +1,83 @@
+- type: entity
+  parent: BaseMentalAction
+  id: InvulnAction
+  name: Become Invulnerable
+  description: Toggle godmode.
+  components:
+  - type: InstantAction
+    event: !type:InvulnActionEvent {}
+
+- type: entity
+  parent: BaseMentalAction
+  id: SpaceImmunityToggleAction
+  name: Toggle Spaceproof
+  description: Toggle spaceproof
+  components:
+  - type: InstantAction
+    event: !type:SpaceImmunityToggleActionEvent {}
+
+- type: entity
+  parent: BaseMentalAction
+  id: AghostTransformationAction
+  name: Become AGhost
+  description: Toggle Aghost
+  components:
+  - type: InstantAction
+    event: !type:AghostTransformationActionEvent
+
+- type: entity
+  parent: BaseMentalAction
+  id: ActionRevertAghostPolymorph
+  name: Revert
+  description: Revert back into your original form.
+  components:
+  - type: InstantAction
+    event: !type:RevertPolymorphActionEvent
+
+- type: entity
+  parent: BaseAction
+  id: MoteToggleLightsAction
+  name: Toggle Surrounding Lights
+  description: Toggle surrounding lights
+  components:
+  - type: Action
+    useDelay: 2.5
+    itemIconStyle: NoItem
+    checkConsciousness: false
+  - type: InstantAction
+    event: !type:MoteToggleLightsActionEvent
+      range: 15
+
+- type: entity
+  parent: BaseAction
+  id: MoteTempDisableLightsAction
+  name: Disable Surrounding Lights
+  description: Disable Surrounding Lights for 5 seconds
+  components:
+  - type: Action
+    useDelay: 5
+    itemIconStyle: NoItem
+    checkConsciousness: false
+  - type: InstantAction
+    event: !type:MoteTempDisableLightsEvent
+      range: 15
+
+- type: entity
+  parent: BaseMentalAction
+  id: AddPowerGridCheckAction
+  name: Start a power grid check
+  description: Start a power grid check, turning off apcs around the station.
+  components:
+  - type: InstantAction
+    event: !type:AddGameRuleActionEvent
+      gameRule: PowerGridCheck
+      start: true
+
+- type: entity
+  parent: BaseMentalAction
+  id: PlayAmbianceAction
+  name: Ambiance Soundboard
+  description: Open An Ambiance Soundboard.
+  components:
+  - type: InstantAction
+    event: !type:PlayAmbientNoiseUiActionEvent {}

@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._VDS.Temperature.Components;
 using Content.Shared.Atmos;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
@@ -30,20 +31,53 @@ public abstract class SharedTemperatureSystem : EntitySystem
         SubscribeLocalEvent<TemperatureSpeedComponent, OnTemperatureChangeEvent>(OnTemperatureChanged);
         SubscribeLocalEvent<TemperatureSpeedComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovementSpeedModifiers);
 
+        SubscribeLocalEvent<TemperatureImmuneComponent, ComponentInit>(OnTemperatureImmuneInit);
+        SubscribeLocalEvent<TemperatureImmuneComponent, ComponentShutdown>(OnTemperatureImmuneShutdown);
+
         TemperatureQuery = GetEntityQuery<TemperatureComponent>();
+    }
+
+    private void OnTemperatureImmuneInit(Entity<TemperatureImmuneComponent> ent, ref ComponentInit args)
+    {
+        if (TryComp<TemperatureSpeedComponent>(ent.Owner, out var speedComp))
+        {
+            speedComp.Immune = true;
+        }
+
+        if (TryComp<TemperatureDamageComponent>(ent.Owner, out var damageComp))
+        {
+            damageComp.Immune = true;
+        }
+
+    }
+
+    private void OnTemperatureImmuneShutdown(Entity<TemperatureImmuneComponent> ent, ref ComponentShutdown args)
+    {
+        if (TryComp<TemperatureSpeedComponent>(ent.Owner, out var speedComp))
+        {
+            speedComp.Immune = false;
+        }
+
+        if (TryComp<TemperatureDamageComponent>(ent.Owner, out var damageComp))
+        {
+            damageComp.Immune = false;
+        }
     }
 
     private void OnTemperatureChanged(Entity<TemperatureSpeedComponent> ent, ref OnTemperatureChangeEvent args)
     {
-        foreach (var (threshold, modifier) in ent.Comp.Thresholds)
+        if (!ent.Comp.Immune)
         {
-            if (args.CurrentTemperature < threshold && args.LastTemperature > threshold ||
-                args.CurrentTemperature > threshold && args.LastTemperature < threshold)
+            foreach (var (threshold, modifier) in ent.Comp.Thresholds)
             {
-                ent.Comp.NextSlowdownUpdate = _timing.CurTime + SlowdownApplicationDelay;
-                ent.Comp.CurrentSpeedModifier = modifier;
-                Dirty(ent);
-                break;
+                if (args.CurrentTemperature < threshold && args.LastTemperature > threshold ||
+                    args.CurrentTemperature > threshold && args.LastTemperature < threshold)
+                {
+                    ent.Comp.NextSlowdownUpdate = _timing.CurTime + SlowdownApplicationDelay;
+                    ent.Comp.CurrentSpeedModifier = modifier;
+                    Dirty(ent);
+                    break;
+                }
             }
         }
 
@@ -61,6 +95,7 @@ public abstract class SharedTemperatureSystem : EntitySystem
         // Don't update speed and mispredict while we're compensating for lag.
         if (ent.Comp.NextSlowdownUpdate != null || ent.Comp.CurrentSpeedModifier == null)
             return;
+
 
         args.ModifySpeed(ent.Comp.CurrentSpeedModifier.Value, ent.Comp.CurrentSpeedModifier.Value);
     }
