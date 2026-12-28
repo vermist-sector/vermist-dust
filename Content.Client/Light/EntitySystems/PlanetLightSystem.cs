@@ -1,9 +1,11 @@
+using Content.Shared.CCVar;
 using Robust.Client.Graphics;
-
+using Robust.Shared.Configuration;
 namespace Content.Client.Light.EntitySystems;
 
 public sealed class PlanetLightSystem : EntitySystem
 {
+    // [Dependency] private readonly IConfigurationManager _cfgManager = default!; QB comment out
     [Dependency] private readonly IOverlayManager _overlayMan = default!;
 
     /// <summary>
@@ -38,7 +40,11 @@ public sealed class PlanetLightSystem : EntitySystem
 
         SubscribeLocalEvent<GetClearColorEvent>(OnClearColor);
 
-        // QB edit - TgAmbientOcclusionSystem coordinates both AO preferences to prevent duplicate overlays.
+        // QB remove - TgAmbientOcclusionSystem coordinates both AO preferences to prevent duplicate overlays.
+        // _cfgManager.OnValueChanged(CCVars.AmbientOcclusion, val =>
+        // {
+        //     AmbientOcclusion = val;
+        // }, true);
 
         _overlayMan.AddOverlay(new BeforeLightTargetOverlay());
         _overlayMan.AddOverlay(new RoofOverlay(EntityManager));
