@@ -8,41 +8,6 @@ namespace Content.Client._QB.Lighting;
 internal enum AmbientOcclusionStyle { TGStation, Wizden, None }
 
 /// <summary>
-/// Maps the two saved AO preferences to a single selection. TGStation takes precedence
-/// when both are enabled.
-/// </summary>
-internal static class AmbientOcclusionSettings
-{
-    internal static AmbientOcclusionStyle Default =>
-        Resolve(CCVars.TgAmbientOcclusion.DefaultValue, CCVars.AmbientOcclusion.DefaultValue);
-
-    internal static AmbientOcclusionStyle Read(IConfigurationManager config) =>
-        Resolve(config.GetCVar(CCVars.TgAmbientOcclusion), config.GetCVar(CCVars.AmbientOcclusion));
-
-    private static AmbientOcclusionStyle Resolve(bool tgStation, bool wizden)
-    {
-        if (tgStation)
-            return AmbientOcclusionStyle.TGStation;
-
-        return wizden ? AmbientOcclusionStyle.Wizden : AmbientOcclusionStyle.None;
-    }
-
-    internal static void Save(IConfigurationManager config, AmbientOcclusionStyle style)
-    {
-        // Turn the outgoing style off before enabling the next one.
-        if (style == AmbientOcclusionStyle.TGStation)
-        {
-            config.SetCVar(CCVars.AmbientOcclusion, false);
-            config.SetCVar(CCVars.TgAmbientOcclusion, true);
-            return;
-        }
-
-        config.SetCVar(CCVars.TgAmbientOcclusion, false);
-        config.SetCVar(CCVars.AmbientOcclusion, style == AmbientOcclusionStyle.Wizden);
-    }
-}
-
-/// <summary>
 /// Coordinates native ambient occlusion and the opt-in TGStation sprite shadows.
 /// </summary>
 public sealed class TgAmbientOcclusionSystem : EntitySystem
@@ -93,19 +58,25 @@ public sealed class TgAmbientOcclusionSystem : EntitySystem
 #if DEVELOPMENT
         _config.OnValueChanged(CCVars.TgAmbientOcclusionTuning, OnTuningChanged);
 #endif
-        _config.OnValueChanged(CCVars.AmbientOcclusion, OnStyleChanged);
-        _config.OnValueChanged(CCVars.TgAmbientOcclusion, OnStyleChanged, true);
+        _config.OnValueChanged(CCVars.AmbientOcclusion, OnStyleChanged, true);
     }
 
     private void ReloadTuning<T>(T _) => Tuning = TgAoTuning.Read(_config);
 
     /// <summary>
-    /// TGStation takes precedence when both preferences are set. Disable the previous
-    /// renderer first to avoid stacking shadows.
+    /// Normalize legacy settings for the dropdown and disable the outgoing renderer first.
     /// </summary>
-    private void OnStyleChanged(bool _)
+    private void OnStyleChanged(string value)
     {
-        var style = AmbientOcclusionSettings.Read(_config);
+        if (bool.TryParse(value, out var enabled))
+            value = enabled ? nameof(AmbientOcclusionStyle.Wizden) : nameof(AmbientOcclusionStyle.None);
+
+        if (!Enum.TryParse<AmbientOcclusionStyle>(value, true, out var style) || !Enum.IsDefined(style))
+            style = AmbientOcclusionStyle.Wizden;
+
+        if (_config.GetCVar(CCVars.AmbientOcclusion) != style.ToString())
+            _config.SetCVar(CCVars.AmbientOcclusion, style.ToString());
+
         if (style != AmbientOcclusionStyle.Wizden)
             _lighting.AmbientOcclusion = false;
         SetEnabled(style == AmbientOcclusionStyle.TGStation);
@@ -126,7 +97,6 @@ public sealed class TgAmbientOcclusionSystem : EntitySystem
         _config.UnsubValueChanged(CCVars.TgAoContact, ReloadTuning);
         _config.UnsubValueChanged(CCVars.TgAoOffset, ReloadTuning);
         _config.UnsubValueChanged(CCVars.AmbientOcclusion, OnStyleChanged);
-        _config.UnsubValueChanged(CCVars.TgAmbientOcclusion, OnStyleChanged);
         _lighting.AmbientOcclusion = false;
         SetEnabled(false);
         base.Shutdown();

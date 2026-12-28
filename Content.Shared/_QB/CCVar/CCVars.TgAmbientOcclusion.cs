@@ -23,8 +23,4 @@ public sealed partial class CCVars
     /// <summary>Allows temporary shadow overrides in development builds without changing saved values.</summary>
     public static readonly CVarDef<bool> TgAmbientOcclusionTuning =
         CVarDef.Create("qb.ao.tuning", false, CVar.CLIENTONLY | CVar.ARCHIVE);
-
-    /// <summary>Enables TGStation shadows, which take precedence over native ambient occlusion.</summary>
-    public static readonly CVarDef<bool> TgAmbientOcclusion =
-        CVarDef.Create("graphics.tg_ambient_occlusion", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 }

@@ -1,4 +1,3 @@
-using Content.Client.Light;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
@@ -7,7 +6,7 @@ using Depth = Content.Shared.DrawDepth.DrawDepth;
 namespace Content.Client._QB.Lighting;
 
 /// <summary>
-/// Draw floor shadows before entities. Clyde calls each surface overlay after its
+/// Draw floor shadows above floor tiles and carpets. Clyde calls each surface overlay after its
 /// receivers have drawn and before the sprites casting shadows onto them.
 /// All four passes share one collection of sprites for the current viewport.
 /// </summary>
@@ -23,7 +22,7 @@ public sealed class TgAmbientOcclusionOverlay : Overlay
     private readonly TgAoRenderer _renderer;
     private IClydeViewport? _pendingViewport;
 
-    public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowEntities;
+    public override OverlaySpace Space => OverlaySpace.WorldSpaceEntities;
     internal Overlay Tabletops { get; }
     internal Overlay RaisedSurfaces { get; }
     internal Overlay ItemSurfaces { get; }
@@ -37,7 +36,8 @@ public sealed class TgAmbientOcclusionOverlay : Overlay
         _system = _entities.System<TgAmbientOcclusionSystem>();
         _collector = new TgAoSpriteCollector(_entities);
         _renderer = new TgAoRenderer(_entities, _prototypes, _clyde, _maps, _collector);
-        ZIndex = AfterLightTargetOverlay.ContentZIndex + 2;
+        // Clyde draws overlays before sprites at the same depth. Carpets use FloorTiles.
+        ZIndex = (int) Depth.FloorObjects;
         Tabletops = new TabletopOverlay(this);
         RaisedSurfaces = new RaisedSurfaceOverlay(this);
         ItemSurfaces = new ItemSurfaceOverlay(this);
