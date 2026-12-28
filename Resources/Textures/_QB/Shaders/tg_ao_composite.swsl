@@ -1,0 +1,13 @@
+light_mode unshaded;
+blend_mode mix;
+
+uniform sampler2D receiver;
+uniform highp float offsetY;
+
+void fragment()
+{
+    // Move the shadow down in screen space while keeping the floor mask stationary.
+    highp vec2 source = UV + vec2(0.0, offsetY);
+    highp float alpha = source.y >= 0.0 && source.y < 1.0 ? zTexture(source).a : 0.0;
+    COLOR = vec4(1.0, 1.0, 1.0, alpha * texture2D(receiver, UV).a);
+}

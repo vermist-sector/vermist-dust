@@ -1,0 +1,21 @@
+# Write floor coverage directly into the receiver mask.
+- type: shader
+  id: QBTgAoClear
+  kind: canvas
+  light_mode: unshaded
+  blend_mode: none
+
+- type: shader
+  id: QBTgAoMask
+  kind: source
+  path: /Textures/_QB/Shaders/tg_ao_mask.swsl
+
+- type: shader
+  id: QBTgAoComposite
+  kind: source
+  path: /Textures/_QB/Shaders/tg_ao_composite.swsl
+
+- type: shader
+  id: QBTgAoGaussian
+  kind: source
+  path: /Textures/_QB/Shaders/tg_ao_gaussian.swsl

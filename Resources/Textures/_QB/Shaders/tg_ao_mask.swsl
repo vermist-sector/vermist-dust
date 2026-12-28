@@ -1,0 +1,8 @@
+light_mode unshaded;
+blend_mode mix;
+
+// Keep only texture coverage. Clyde applies layer alpha or final shadow tint after this.
+void fragment()
+{
+    COLOR = vec4(1.0, 1.0, 1.0, zTexture(UV).a);
+}

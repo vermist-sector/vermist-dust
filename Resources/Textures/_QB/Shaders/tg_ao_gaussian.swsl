@@ -1,0 +1,46 @@
+light_mode unshaded;
+blend_mode none;
+
+uniform highp vec2 pixelStep;
+uniform highp float contactStrength;
+
+// Soften the same silhouette twice, first along rows and then down columns.
+// Alpha carries the broad shadow. Red temporarily stores the tight edge so
+// both effects can share one texture and the same sampling work.
+highp vec2 coverageAt(highp vec2 uv)
+{
+    if (uv.x < 0.0 || uv.y < 0.0 || uv.x >= 1.0 || uv.y >= 1.0)
+        return vec2(0.0);
+    highp vec4 sampleColor = zTexture(uv);
+    return pixelStep.y == 0.0 ? sampleColor.aa : sampleColor.ar;
+}
+
+highp vec2 pairAt(highp vec2 uv, highp vec2 delta)
+{
+    return coverageAt(uv - delta) + coverageAt(uv + delta);
+}
+
+void fragment()
+{
+    // Contact uses only the center and two neighbors on each side.
+    highp vec2 sums = coverageAt(UV) * vec2(0.0999084, 0.375);
+    sums += pairAt(UV, pixelStep) * vec2(0.0968345, 0.25);
+    sums += pairAt(UV, pixelStep * 2.0) * vec2(0.0881688, 0.0625);
+
+    // The broad shadow extends to 12 steps. Keep TgAoRegions.SurfaceRegion in sync.
+    highp float alpha = sums.x;
+    alpha += pairAt(UV, pixelStep * 3.0).x * 0.0754148;
+    alpha += pairAt(UV, pixelStep * 4.0).x * 0.0605975;
+    alpha += pairAt(UV, pixelStep * 5.0).x * 0.0457414;
+    alpha += pairAt(UV, pixelStep * 6.0).x * 0.0324355;
+    alpha += pairAt(UV, pixelStep * 7.0).x * 0.0216067;
+    alpha += pairAt(UV, pixelStep * 8.0).x * 0.0135211;
+    alpha += pairAt(UV, pixelStep * 9.0).x * 0.0079487;
+    alpha += pairAt(UV, pixelStep * 10.0).x * 0.0043897;
+    alpha += pairAt(UV, pixelStep * 11.0).x * 0.0022773;
+    alpha += pairAt(UV, pixelStep * 12.0).x * 0.0011099;
+    highp float contact = contactStrength > 0.0 ? sums.y : 0.0;
+    if (pixelStep.y != 0.0)
+        alpha += (1.0 - alpha) * contactStrength * contact;
+    COLOR = vec4(contact, 0.0, 0.0, alpha);
+}
