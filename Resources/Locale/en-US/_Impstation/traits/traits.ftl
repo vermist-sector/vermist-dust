@@ -148,8 +148,11 @@ trait-insuls-desc = Your carapace is fully resistant to electric shocks.
 trait-magnet-name = Magnetic Core
 trait-magnet-desc = Magboots? Who needs 'em.
 
+trait-gib-name = Power overwhelming
+trait-gib-desc = You can explode small animals with your mind.
+
 trait-flower-name = Flowering
-trait-flower-desc = You must be in full bloom! Even the angriest of bees love you.
+trait-flower-desc = You must be in full bloom! Even the angriest of bees love you and you can call on them to keep you company.
 
 trait-grow-name = Overgrowth
 trait-grow-desc = You grow Kudzu as a last ditch self preservation attempt upon reaching Critical health.
@@ -163,8 +166,17 @@ trait-charge-desc = You hit slightly harder than the average Ungu but are stunne
 trait-chirp-name = Bird Song
 trait-chirp-desc = You love to chirp and sing!
 
-trait-duck-name = Duck
-trait-duck-desc = Your shiny feathers keep you dry, causing water to slip right off.
+trait-penguin-name = Penguin
+trait-penguin-desc = Your smooth feathers keep you dry and let you slide along the floor on your belly.
+
+trait-trash-name = Raccoon
+trait-trash-desc = You can sometimes find things when rooting around in the trash.
+
+trait-weak-name = Bad Knees
+trait-weak-desc = You have a hard time standing up after falling over.
+
+trait-chem-name = Juice Master
+trait-chem-desc = You know your liquids and can identify reagents at a glance.
 
 trait-fly-name = Flight
 trait-fly-desc = You can flap your powerful wings to leap forward, but watch where you land!
@@ -193,11 +205,14 @@ trait-mimic-desc = If you stay still for a while your body will shift colors to 
 trait-pets-name = Good Petter
 trait-pets-desc = A well known human skill.
 
+trait-throw-name = Pitcher
+trait-throw-desc = Ah yes, Baseball, a notable human recreational activity. You never miss when throwing items into disposals.
+
 trait-carp-name = Cosmically Aquatic
 trait-carp-desc = You are Able to 'swim' through the void of space.
 
 trait-nomouth-name = Evanescent
-trait-nomouth-desc = You have no mouth and must find alternative ways to eat.
+trait-nomouth-desc = You have no mouth so must find alternative ways to eat and communicate.
 
 trait-waddle-name = Waddle
 trait-waddle-desc = You walk with a joyous skip.
