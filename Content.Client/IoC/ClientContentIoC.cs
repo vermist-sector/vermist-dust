@@ -71,7 +71,6 @@ namespace Content.Client.IoC
             collection.Register<IClientNotifierManager, ClientNotifierManager>();// imp: notifier
             // VDS start
             collection.Register<IClientOOCColorManager, ClientOOCColorManager>();
-            collection.Register<ClientPlayAmbientNoiseManager>();
             // VDS end
         }
     }

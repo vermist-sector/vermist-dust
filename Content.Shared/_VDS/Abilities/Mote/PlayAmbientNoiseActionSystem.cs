@@ -12,7 +12,9 @@ using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._VDS.Abilities.Mote;
-
+/// <summary>
+/// Handles the ambient noise action, receives messages from the soundboard and plays them globally
+/// </summary>
 public sealed partial class PlayAmbientNoiseActionSystem : EntitySystem
 {
     [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
@@ -25,9 +27,12 @@ public sealed partial class PlayAmbientNoiseActionSystem : EntitySystem
     {
         SubscribeLocalEvent<PlayAmbientNoiseActionComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<PlayAmbientNoiseActionComponent, ComponentShutdown>(OnShutdown);
+
         _netManager.RegisterNetMessage<MsgPlayAmbientNoise>(OnPlayAudio);
     }
-
+    /// <summary>
+    /// Play audio received from the client
+    /// </summary>
     private void OnPlayAudio(MsgPlayAmbientNoise msg)
     {
         if(!_proto.HasIndex<MoteAudioPrototype>(msg.AudioId) && !_timing.IsFirstTimePredicted)

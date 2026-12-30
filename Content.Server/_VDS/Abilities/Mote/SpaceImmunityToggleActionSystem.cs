@@ -7,6 +7,10 @@ using Content.Shared._VDS.Temperature.Components;
 
 namespace Content.Server._VDS.Abilities.Mote;
 
+/// <summary>
+/// Server side part of the space immunity toggle action, adds and removes the relevant immunity components.
+/// Needs to be server side for atmos interactions.
+/// </summary>
 public sealed class SpaceImmunityToggleActionSystem : SharedSpaceImmunityToggleActionSystem
 {
     [Dependency] private readonly PopupSystem _popupSystem = default!;

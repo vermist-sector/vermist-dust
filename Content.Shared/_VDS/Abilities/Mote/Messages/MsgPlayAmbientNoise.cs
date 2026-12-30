@@ -8,6 +8,9 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared._VDS.Abilities.Mote.Messages;
 
+/// <summary>
+/// Message received from client giving us a noise to play.
+/// </summary>
 public sealed class MsgPlayAmbientNoise : NetMessage
 {
     public override MsgGroups MsgGroup => MsgGroups.Command;

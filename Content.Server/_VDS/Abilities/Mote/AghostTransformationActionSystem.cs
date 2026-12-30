@@ -6,6 +6,9 @@ using Content.Shared.Actions;
 
 namespace Content.Server._VDS.Abilities.Mote;
 
+/// <summary>
+/// Server side part of the aghost transformation action, handles polymorphing
+/// </summary>
 public sealed class AghostTransformationActionSystem : SharedAghostTransformationActionSystem
 {
     [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;

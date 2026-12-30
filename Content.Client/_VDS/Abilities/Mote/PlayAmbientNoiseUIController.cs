@@ -15,7 +15,7 @@ public sealed class PlayAmbientNoiseUIController : UIController
         EnsureWindow();
         SubscribeLocalEvent<PlayAmbientNoiseUiActionEvent>(OnOpenUi);
     }
-
+    
     private void OnOpenUi(PlayAmbientNoiseUiActionEvent args)
     {
         if (args.Handled)
@@ -35,6 +35,9 @@ public sealed class PlayAmbientNoiseUIController : UIController
         _menu = UIManager.CreateWindow<PlayAmbientNoiseMenu>();
     }
 
+    /// <summary>
+    /// Try to open or close the menu
+    /// </summary>
     private void ToggleMenu()
     {
         if (_menu is null || !_timing.IsFirstTimePredicted)

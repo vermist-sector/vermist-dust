@@ -2,7 +2,9 @@ using Content.Shared._VDS.Abilities.Mote.Components;
 using Content.Shared.Actions;
 
 namespace Content.Shared._VDS.Abilities.Mote;
-
+/// <summary>
+/// System that handles an action for running the powergridcheckrule game rule
+/// </summary>
 public sealed class PowerGridCheckRuleActionSystem : EntitySystem
 {
     [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;

@@ -5,7 +5,9 @@ using Content.Shared.StatusEffectNew;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._VDS.Abilities.Mote;
-
+/// <summary>
+/// System that handles the mote action for temporarily turning off lights
+/// </summary>
 public sealed class MoteTempDisableLightsActionSystem : EntitySystem
 {
     [Dependency] private readonly SharedActionsSystem _actionsSystem = default!;
@@ -23,6 +25,9 @@ public sealed class MoteTempDisableLightsActionSystem : EntitySystem
         SubscribeLocalEvent<MoteTempDisableLightsActionComponent, Events.MoteTempDisableLightsEvent>(OnDisableLights);
     }
 
+    /// <summary>
+    /// Gets surrounding lights in a given radius, applies a status effect to turn them off.
+    /// </summary>
     private void OnDisableLights(Entity<MoteTempDisableLightsActionComponent> ent, ref Events.MoteTempDisableLightsEvent args)
     {
         if (args.Handled)
@@ -30,8 +35,10 @@ public sealed class MoteTempDisableLightsActionSystem : EntitySystem
         args.Handled = true;
 
         var entities = new HashSet<Entity<PoweredLightComponent>>();
-        if (!_transform.TryGetMapOrGridCoordinates(ent.Owner, out var coords)) return;
+        if (!_transform.TryGetMapOrGridCoordinates(ent.Owner, out var coords))
+            return;
         _lookup.GetEntitiesInRange(coords.GetValueOrDefault(),args.Range, entities);
+
         foreach (var lightEntity in entities)
         {
             _statusEffects.TrySetStatusEffectDuration(lightEntity,LightsOffStatusEffect,ent.Comp.Duration);

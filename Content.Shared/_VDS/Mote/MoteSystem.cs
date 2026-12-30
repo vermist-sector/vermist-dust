@@ -2,7 +2,9 @@ using Content.Shared._VDS.Abilities.Mote.Components;
 using Content.Shared.Actions;
 
 namespace Content.Shared._VDS.Mote;
-
+/// <summary>
+/// System to quickly add a set of components and their related actions.
+/// </summary>
 public sealed class MoteSystem : EntitySystem
 {
     [Dependency] private readonly SharedActionsSystem _actions = default!;

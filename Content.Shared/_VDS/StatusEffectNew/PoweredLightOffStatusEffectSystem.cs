@@ -4,7 +4,9 @@ using Content.Shared.Light.EntitySystems;
 using Content.Shared.StatusEffectNew;
 
 namespace Content.Shared._VDS.StatusEffectNew;
-
+/// <summary>
+/// Handles turning on and off lights when the status is added and removed.
+/// </summary>
 public sealed class PoweredLightOffStatusEffectSystem : EntitySystem
 {
     [Dependency] private readonly StatusEffectsSystem _statusEffects = default!;

@@ -23,7 +23,11 @@ public sealed class MoteToggleLightsActionSystem : EntitySystem
         SubscribeLocalEvent<MoteToggleLightsActionComponent, MoteToggleLightsActionEvent>(OnToggleLights);
 
     }
-
+    /// <summary>
+    /// Get lights in a surrounding radius, toggles them.
+    /// </summary>
+    /// <param name="ent"></param>
+    /// <param name="args"></param>
     private void OnToggleLights(Entity<MoteToggleLightsActionComponent> ent, ref MoteToggleLightsActionEvent args)
     {
         if (args.Handled)
@@ -31,8 +35,11 @@ public sealed class MoteToggleLightsActionSystem : EntitySystem
         args.Handled = true;
 
         var entities = new HashSet<Entity<PoweredLightComponent>>();
-        if (!_transform.TryGetMapOrGridCoordinates(ent.Owner, out var coords)) return;
+
+        if (!_transform.TryGetMapOrGridCoordinates(ent.Owner, out var coords))
+            return;
         _lookup.GetEntitiesInRange(coords.GetValueOrDefault(),args.Range, entities);
+
         foreach (var lightEntity in entities)
         {
             _lights.ToggleLight(lightEntity);

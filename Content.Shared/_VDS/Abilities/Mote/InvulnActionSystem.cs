@@ -5,7 +5,9 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Popups;
 
 namespace Content.Shared._VDS.Abilities.Mote;
-
+/// <summary>
+/// System that handles an action to toggle godmode
+/// </summary>
 public sealed partial class InvulnActionSystem : EntitySystem
 {
 
@@ -30,6 +32,9 @@ public sealed partial class InvulnActionSystem : EntitySystem
         _actionsSystem.AddAction(ent, ref ent.Comp.Action, ent.Comp.ActionId);
     }
 
+    /// <summary>
+    /// Toggles god mode using the god mode system
+    /// </summary>
     private void OnInvulnToggle(Entity<InvulnActionComponent> ent, ref InvulnActionEvent args)
     {
         if (args.Handled)
