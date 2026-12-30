@@ -29,7 +29,8 @@ using Content.Shared.Players.RateLimiting;
 using Robust.Client.GameObjects;
 using Content.Client._VDS.Chat.Managers;
 using Content.Client._DV.NanoChat; // DeltaV: NanoChat
-using Content.Client._Impstation.Notifier; // IMP
+using Content.Client._Impstation.Notifier;
+using Content.Client._VDS.Abilities.Mote; // IMP
 
 namespace Content.Client.IoC
 {
@@ -70,6 +71,7 @@ namespace Content.Client.IoC
             collection.Register<IClientNotifierManager, ClientNotifierManager>();// imp: notifier
             // VDS start
             collection.Register<IClientOOCColorManager, ClientOOCColorManager>();
+            collection.Register<ClientPlayAmbientNoiseManager>();
             // VDS end
         }
     }

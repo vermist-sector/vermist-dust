@@ -13,6 +13,7 @@ namespace Content.Client._VDS.Abilities.Mote;
 public sealed partial class PlayAmbientNoiseMenu : FancyWindow
 {
     [Dependency] private readonly IPrototypeManager _protoManager = default!;
+    [Dependency] private readonly ClientPlayAmbientNoiseManager _ambientNoiseManager = default!;
     private ProtoId<MoteAudioPrototype> _selectedAudio;
 
     public event Action<ProtoId<MoteAudioPrototype>>? OnPlayPressed;
@@ -20,7 +21,6 @@ public sealed partial class PlayAmbientNoiseMenu : FancyWindow
     {
         IoCManager.InjectDependencies(this);
         RobustXamlLoader.Load(this);
-
         AudioList.OnItemSelected += args =>
         {
             var entry = AudioList[args.ItemIndex];
@@ -31,7 +31,7 @@ public sealed partial class PlayAmbientNoiseMenu : FancyWindow
             _selectedAudio = audio;
         };
 
-        PlayButton.OnPressed += _ => OnPlayPressed?.Invoke(_selectedAudio);
+        PlayButton.OnPressed += _ => _ambientNoiseManager.PlayAudio(_selectedAudio);
     }
 
     public void Populate()

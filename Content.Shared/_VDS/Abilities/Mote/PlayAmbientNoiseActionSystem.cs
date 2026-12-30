@@ -1,9 +1,11 @@
 using Content.Shared._VDS.Abilities.Mote.Components;
+using Content.Shared._VDS.Abilities.Mote.Messages;
 using Content.Shared._VDS.Mote;
 using Content.Shared.Actions;
 using Microsoft.VisualBasic;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -18,18 +20,19 @@ public sealed partial class PlayAmbientNoiseActionSystem : EntitySystem
     [Dependency] private readonly IPrototypeManager _proto = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly INetManager _netManager = default!;
     public override void Initialize()
     {
         SubscribeLocalEvent<PlayAmbientNoiseActionComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<PlayAmbientNoiseActionComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<PlayAmbientNoiseActionComponent, MotePlayAudioMessage>(OnPlayAudio);
+        _netManager.RegisterNetMessage<MsgPlayAmbientNoise>(OnPlayAudio);
     }
 
-    private void OnPlayAudio(Entity<PlayAmbientNoiseActionComponent> ent, ref MotePlayAudioMessage args)
+    private void OnPlayAudio(MsgPlayAmbientNoise msg)
     {
-        if(args.AudioId is {} id && !_proto.HasIndex(id) && !_timing.IsFirstTimePredicted)
+        if(!_proto.HasIndex<MoteAudioPrototype>(msg.AudioId) && !_timing.IsFirstTimePredicted)
             return;
-        var audioProto = _proto.Index(id);
+        var audioProto = _proto.Index<MoteAudioPrototype>(msg.AudioId);
         _audio.PlayGlobal(audioProto.Path,Filter.Broadcast(),true);
     }
 
@@ -46,16 +49,5 @@ public sealed partial class PlayAmbientNoiseActionSystem : EntitySystem
 
 
 }
-public sealed partial class PlayAmbientNoiseUiActionEvent : InstantActionEvent { }
-[Serializable, NetSerializable]
-public sealed class MotePlayAudioMessage(ProtoId<MoteAudioPrototype> audioId) : BoundUserInterfaceMessage
-{
-    public ProtoId<MoteAudioPrototype> AudioId { get; } = audioId;
-}
 
-//message from server to client to determine the new state for the UI
-[Serializable, NetSerializable]
-public sealed class MoteAmbianceMenu(ProtoId<MoteAudioPrototype> audioId) : BoundUserInterfaceMessage
-{
-    public ProtoId<MoteAudioPrototype> AudioId { get; } = audioId;
-}
+public sealed partial class PlayAmbientNoiseUiActionEvent : InstantActionEvent { }

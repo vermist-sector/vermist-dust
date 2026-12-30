@@ -1,11 +1,13 @@
 using Content.Shared._VDS.Abilities.Mote;
 using Content.Shared._VDS.Abilities.Mote.Components;
 using Robust.Client.UserInterface.Controllers;
+using Robust.Shared.Timing;
 
 namespace Content.Client._VDS.Abilities.Mote;
 
 public sealed class PlayAmbientNoiseUIController : UIController
 {
+    [Dependency] private readonly IGameTiming _timing = default!;
     private PlayAmbientNoiseMenu? _menu;
     public override void Initialize()
     {
@@ -35,13 +37,13 @@ public sealed class PlayAmbientNoiseUIController : UIController
 
     private void ToggleMenu()
     {
-        if (_menu is null)
+        if (_menu is null || !_timing.IsFirstTimePredicted)
             return;
-
         UIManager.ClickSound();
         if (_menu.IsOpen != true)
         {
             _menu.OpenCentered();
+            _menu.Populate();
         }
         else
         {
