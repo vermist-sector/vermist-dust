@@ -22,8 +22,6 @@ public sealed partial class PlayAmbientNoiseActionSystem : EntitySystem
     {
         SubscribeLocalEvent<PlayAmbientNoiseActionComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<PlayAmbientNoiseActionComponent, ComponentShutdown>(OnShutdown);
-
-        SubscribeLocalEvent<PlayAmbientNoiseActionComponent, PlayAmbientNoiseUiActionEvent>(OnOpenUi);
         SubscribeLocalEvent<PlayAmbientNoiseActionComponent, MotePlayAudioMessage>(OnPlayAudio);
     }
 
@@ -33,15 +31,6 @@ public sealed partial class PlayAmbientNoiseActionSystem : EntitySystem
             return;
         var audioProto = _proto.Index(id);
         _audio.PlayGlobal(audioProto.Path,Filter.Broadcast(),true);
-    }
-
-    private void OnOpenUi(Entity<PlayAmbientNoiseActionComponent> ent, ref PlayAmbientNoiseUiActionEvent args)
-    {
-        if (args.Handled)
-            return;
-        args.Handled = true;
-
-        _ui.TryToggleUi(ent.Owner, PlayAmbianceUIKey.Key, args.Performer);
     }
 
     private void OnShutdown(Entity<PlayAmbientNoiseActionComponent> ent, ref ComponentShutdown args)
@@ -54,9 +43,10 @@ public sealed partial class PlayAmbientNoiseActionSystem : EntitySystem
         _actionsSystem.AddAction(ent, ref ent.Comp.Action, ent.Comp.ActionId);
     }
 
-    public sealed partial class PlayAmbientNoiseUiActionEvent : InstantActionEvent { }
+
 
 }
+public sealed partial class PlayAmbientNoiseUiActionEvent : InstantActionEvent { }
 [Serializable, NetSerializable]
 public sealed class MotePlayAudioMessage(ProtoId<MoteAudioPrototype> audioId) : BoundUserInterfaceMessage
 {
@@ -68,10 +58,4 @@ public sealed class MotePlayAudioMessage(ProtoId<MoteAudioPrototype> audioId) : 
 public sealed class MoteAmbianceMenu(ProtoId<MoteAudioPrototype> audioId) : BoundUserInterfaceMessage
 {
     public ProtoId<MoteAudioPrototype> AudioId { get; } = audioId;
-}
-
-[Serializable, NetSerializable]
-public enum PlayAmbianceUIKey : byte
-{
-    Key
 }
