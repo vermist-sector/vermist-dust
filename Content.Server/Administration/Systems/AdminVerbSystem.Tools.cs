@@ -39,10 +39,10 @@ using Robust.Shared.Utility;
 using Content.Server._Impstation.StrangeMoods.Eui; // imp
 using Content.Shared._Impstation.StrangeMoods; // imp
 using Content.Server.Revenant.Components; // imp
-using Content.Server.Revenant.EntitySystems;
-using Content.Shared._VDS.Mote; // imp
+using Content.Server.Revenant.EntitySystems;// imp
 using Content.Shared.Item; // imp
 using Robust.Shared.Random; // imp
+using Content.Shared._VDS.Mote; // vds
 
 namespace Content.Server.Administration.Systems;
 
