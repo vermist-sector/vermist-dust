@@ -28,7 +28,8 @@ public sealed partial class PlayAmbientNoiseActionSystem : EntitySystem
         SubscribeLocalEvent<PlayAmbientNoiseActionComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<PlayAmbientNoiseActionComponent, ComponentShutdown>(OnShutdown);
 
-        _netManager.RegisterNetMessage<MsgPlayAmbientNoise>(OnPlayAudio);
+        if (_netManager.IsServer)
+            _netManager.RegisterNetMessage<MsgPlayAmbientNoise>(OnPlayAudio);
     }
     /// <summary>
     /// Play audio received from the client
