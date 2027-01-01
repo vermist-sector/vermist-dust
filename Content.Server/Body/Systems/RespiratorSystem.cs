@@ -24,6 +24,7 @@ using Content.Shared.Mobs.Systems;
 using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Content.Server._VDS.Body.Components;//vds
 
 namespace Content.Server.Body.Systems;
 
@@ -66,6 +67,9 @@ public sealed class RespiratorSystem : EntitySystem
         SubscribeLocalEvent<LungComponent, BodyRelayedEvent<CanMetabolizeGasEvent>>(CanBodyMetabolizeGas);
         SubscribeLocalEvent<LungComponent, BodyRelayedEvent<SuffocationEvent>>(OnSuffocation);
         SubscribeLocalEvent<LungComponent, BodyRelayedEvent<StopSuffocatingEvent>>(OnStopSuffocating);
+
+        SubscribeLocalEvent<SuffocationImmunityComponent, ComponentInit>(OnSuffocationImmuneInit);//vds
+        SubscribeLocalEvent<SuffocationImmunityComponent, ComponentRemove>(OnSuffocationImmuneRemove);//vds
     }
 
     private void OnMapInit(Entity<RespiratorComponent> ent, ref MapInitEvent args)
@@ -85,7 +89,7 @@ public sealed class RespiratorSystem : EntitySystem
 
             respirator.NextUpdate += respirator.AdjustedUpdateInterval;
 
-            if (_mobState.IsDead(uid))
+            if (_mobState.IsDead(uid)|| respirator.SuffocationImmune)//VDS skip if immune to suffocation
                 continue;
 
             UpdateSaturation(uid, -(float)respirator.UpdateInterval.TotalSeconds, respirator);
@@ -397,6 +401,25 @@ public sealed class RespiratorSystem : EntitySystem
             Handled = true
         };
     }
+    // VDS edit start
+    private void OnSuffocationImmuneRemove(Entity<SuffocationImmunityComponent> ent, ref ComponentRemove args)
+    {
+        if (TryComp<RespiratorComponent>(ent.Owner, out var respirator))
+        {
+            respirator.SuffocationImmune = false;
+        }
+    }
+
+    private void OnSuffocationImmuneInit(Entity<SuffocationImmunityComponent> ent, ref ComponentInit args)
+    {
+        if (TryComp<RespiratorComponent>(ent.Owner, out var respirator))
+        {
+            respirator.SuffocationImmune = true;
+            respirator.Saturation = respirator.MaxSaturation;
+            StopSuffocation((ent.Owner, respirator));
+        }
+    }
+    // VDS edit end
 }
 
 /// <summary>

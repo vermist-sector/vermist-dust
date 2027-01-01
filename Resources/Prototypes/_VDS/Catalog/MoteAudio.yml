@@ -1,0 +1,108 @@
+
+- type: moteAudio
+  id: tenseCountdown
+  name: "Tense - Countdown"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/countdown.ogg
+
+- type: moteAudio
+  id: tensecreak1
+  name: "Tense - creak1"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/creak1.ogg
+
+- type: moteAudio
+  id: tensecreak2
+  name: "Tense - creak2"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/creak2.ogg
+
+- type: moteAudio
+  id: tensecreak3
+  name: "Tense - creak3"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/creak3.ogg
+
+- type: moteAudio
+  id: tensecreak4
+  name: "Tense - creak4"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/creak4.ogg
+
+- type: moteAudio
+  id: tensecreak5
+  name: "Tense - creak5"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/creak5.ogg
+
+- type: moteAudio
+  id: tensecreak6
+  name: "Tense - creak6"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/creak6.ogg
+
+- type: moteAudio
+  id: tensecreak7
+  name: "Tense - creak7"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/creak7.ogg
+
+- type: moteAudio
+  id: tensecreak8
+  name: "Tense - creak8"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/creak8.ogg
+
+- type: moteAudio
+  id: tensecreak9
+  name: "Tense - creak9"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/creak9.ogg
+
+- type: moteAudio
+  id: tensecreak10
+  name: "Tense - creak10"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/creak10.ogg
+
+- type: moteAudio
+  id: tensecreak11
+  name: "Tense - creak11"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/creak11.ogg
+
+- type: moteAudio
+  id: tensethud1
+  name: "Tense - thud1"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/thud1.ogg
+
+- type: moteAudio
+  id: tensethud2
+  name: "Tense - thud2"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/thud2.ogg
+
+- type: moteAudio
+  id: tensethud2short
+  name: "Tense - thud2 short"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/thud2short.ogg
+
+- type: moteAudio
+  id: tensethud3
+  name: "Tense - thud3"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/thud3.ogg
+
+- type: moteAudio
+  id: tensethud4
+  name: "Tense - thud4"
+  path:
+    path: /Audio/_VDS/Ambience/Tense/thud4.ogg
+
+- type: moteAudio
+  id: pleebnartest
+  name: "pleeb"
+  path:
+    path: /Audio/_Impstation/Animals/pleebnar_weird.ogg
