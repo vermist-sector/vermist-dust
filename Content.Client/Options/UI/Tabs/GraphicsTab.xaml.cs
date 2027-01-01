@@ -21,7 +21,7 @@ public sealed partial class GraphicsTab : Control
         RobustXamlLoader.Load(this);
 
         Control.AddOptionCheckBox(CVars.DisplayVSync, VSyncCheckBox);
-        Control.AddOptionDropDown(CCVars.AmbientOcclusion, DropDownAmbientOcclusion, // QB edit start
+        Control.AddOptionDropDown(CCVars.AmbientOcclusionStyle, DropDownAmbientOcclusion, // QB edit start
         [
             new(nameof(AmbientOcclusionStyle.TGStation), Loc.GetString("qb-options-tg-ambient-occlusion")),
             new(nameof(AmbientOcclusionStyle.Wizden), Loc.GetString("qb-options-wizden-ambient-occlusion")),
@@ -204,8 +204,8 @@ public sealed partial class GraphicsTab : Control
 
         protected override int Value
         {
-            get => _checkBox.Pressed ? (int) WindowMode.Fullscreen : (int) WindowMode.Windowed;
-            set => _checkBox.Pressed = (value == (int) WindowMode.Fullscreen);
+            get => _checkBox.Pressed ? (int)WindowMode.Fullscreen : (int)WindowMode.Windowed;
+            set => _checkBox.Pressed = (value == (int)WindowMode.Fullscreen);
         }
 
         public OptionFullscreen(

@@ -58,24 +58,21 @@ public sealed class TgAmbientOcclusionSystem : EntitySystem
 #if DEVELOPMENT
         _config.OnValueChanged(CCVars.TgAmbientOcclusionTuning, OnTuningChanged);
 #endif
-        _config.OnValueChanged(CCVars.AmbientOcclusion, OnStyleChanged, true);
+        _config.OnValueChanged(CCVars.AmbientOcclusionStyle, OnStyleChanged, true);
     }
 
     private void ReloadTuning<T>(T _) => Tuning = TgAoTuning.Read(_config);
 
     /// <summary>
-    /// Normalize legacy settings for the dropdown and disable the outgoing renderer first.
+    /// Normalize the style name for the dropdown and disable the outgoing renderer first.
     /// </summary>
     private void OnStyleChanged(string value)
     {
-        if (bool.TryParse(value, out var enabled))
-            value = enabled ? nameof(AmbientOcclusionStyle.Wizden) : nameof(AmbientOcclusionStyle.None);
-
         if (!Enum.TryParse<AmbientOcclusionStyle>(value, true, out var style) || !Enum.IsDefined(style))
             style = AmbientOcclusionStyle.Wizden;
 
-        if (_config.GetCVar(CCVars.AmbientOcclusion) != style.ToString())
-            _config.SetCVar(CCVars.AmbientOcclusion, style.ToString());
+        if (_config.GetCVar(CCVars.AmbientOcclusionStyle) != style.ToString())
+            _config.SetCVar(CCVars.AmbientOcclusionStyle, style.ToString());
 
         if (style != AmbientOcclusionStyle.Wizden)
             _lighting.AmbientOcclusion = false;
@@ -96,7 +93,7 @@ public sealed class TgAmbientOcclusionSystem : EntitySystem
         _config.UnsubValueChanged(CCVars.TgAoSoftness, ReloadTuning);
         _config.UnsubValueChanged(CCVars.TgAoContact, ReloadTuning);
         _config.UnsubValueChanged(CCVars.TgAoOffset, ReloadTuning);
-        _config.UnsubValueChanged(CCVars.AmbientOcclusion, OnStyleChanged);
+        _config.UnsubValueChanged(CCVars.AmbientOcclusionStyle, OnStyleChanged);
         _lighting.AmbientOcclusion = false;
         SetEnabled(false);
         base.Shutdown();

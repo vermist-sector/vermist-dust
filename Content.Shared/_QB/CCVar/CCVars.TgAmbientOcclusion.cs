@@ -4,6 +4,10 @@ namespace Content.Shared.CCVar;
 
 public sealed partial class CCVars
 {
+    /// <summary>Ambient occlusion style selected in Quantum Blue's graphics settings.</summary>
+    public static readonly CVarDef<string> AmbientOcclusionStyle =
+        CVarDef.Create("qb.ambient_occlusion_style", "Wizden", CVar.CLIENTONLY | CVar.ARCHIVE);
+
     /// <summary>Opacity of TGStation shadows, from 0 to 1.</summary>
     public static readonly CVarDef<float> TgAoOpacity =
         CVarDef.Create("qb.ao.opacity", 0.85f, CVar.CLIENTONLY | CVar.ARCHIVE);

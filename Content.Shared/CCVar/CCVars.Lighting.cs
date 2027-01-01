@@ -4,9 +4,8 @@ namespace Content.Shared.CCVar;
 
 public sealed partial class CCVars
 {
-    /// <summary>QB Edit - Client ambient occlusion style. Legacy boolean values select Wizden or None.</summary>
-    public static readonly CVarDef<string> AmbientOcclusion =
-        CVarDef.Create("light.ambient_occlusion", "Wizden", CVar.CLIENTONLY | CVar.ARCHIVE);
+    public static readonly CVarDef<bool> AmbientOcclusion =
+        CVarDef.Create("light.ambient_occlusion", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
     /// Distance in world-pixels of ambient occlusion.
